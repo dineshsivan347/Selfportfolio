@@ -34,7 +34,7 @@ const ParticleField: React.FC = () => {
     return [pos, col];
   }, []);
 
-  useFrame(({ clock }) => {
+  useFrame(() => {
     if (!points.current) return;
     points.current.position.z += 0.05; // Gentle drift
     if (points.current.position.z > 20) points.current.position.z = -20;
@@ -149,7 +149,7 @@ const StreetLights: React.FC = () => {
     }));
   }, []);
 
-  useFrame((_, delta) => {
+  useFrame(() => {
     if (!groupRef.current) return;
     groupRef.current.children.forEach((light) => {
       light.position.z += 0.4;
