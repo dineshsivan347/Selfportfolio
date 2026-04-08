@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Mono:wght@300;400;700&family=Inter:wght@300;400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-biker-yellow: #EFFF00;  /* Electric Yellow / High-Viz */
+  --color-biker-charcoal: #0a0a0a; /* Carbon / Matte Black */
+  --color-biker-chrome: #f0f0f0;   /* Polished Chrome */
+  --color-biker-asphalt: #1a1a1a;  /* Road Gray */
+  
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-roboto-mono: "Roboto Mono", monospace;
+  --font-inter: "Inter", sans-serif;
+  
+  --animate-glow: float 6s ease-in-out infinite;
+  --animate-vibrate: vibrate 0.1s linear infinite;
+  --animate-fade-in: fade-in 1s ease-out forwards;
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-15px) rotate(0.5deg); }
+}
+
+@keyframes vibrate {
+  0% { transform: translate(0); }
+  25% { transform: translate(1px, 1px); }
+  50% { transform: translate(-1px, -1px); }
+  75% { transform: translate(1px, -1px); }
+  100% { transform: translate(-1px, 1px); }
+}
+
+:root {
+  --bg: #050505;
+  --text: #e0e0e0;
+  --accent: #EFFF00;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-inter);
+    cursor: none;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-bebas);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .font-mono {
+    font-family: var(--font-roboto-mono);
+  }
+}
+
+@layer components {
+  .text-gradient {
+    background: linear-gradient(to right, #EFFF00, #f0f0f0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .industrial-border {
+    border: 1px solid rgba(224, 224, 224, 0.1);
+    position: relative;
+  }
+
+  .industrial-border::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #EFFF00;
+    border-left: 2px solid #EFFF00;
+  }
+
+  .industrial-border::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    border-bottom: 2px solid #EFFF00;
+    border-right: 2px solid #EFFF00;
+  }
+
+  .mobile-hidden {
+    display: none !important;
+    @media (min-width: 768px) { display: block !important; }
+  }
+
+  /* Missing Tailwind 4 Utilities */
+  .animate-in {
+    animation-duration: 1000ms;
+  }
+  
+  .fade-in {
+    animation-name: fade-in;
+  }
+
+  .fill-mode-forwards {
+    animation-fill-mode: forwards;
+  }
+}
+
+/* Lenis Smooth Scroll Styles */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
